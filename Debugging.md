@@ -1,3 +1,18 @@
+# Debugging
+
+First, do not forget to enable the verbose mode by setting the `HERMIT_VERBOSE`
+environment variable to 1 or the `VERBOSE` variable to 1 in the
+[template Makefile](https://github.com/ssrg-vt/hermitux/wiki/Quick-Run-and-Build-Tools).
+
+In general after a crash you'll see a dump of the registers. You can then disassemble
+the corresponding binary (application or kernel) using `objdump --source` and use
+the value of `%rip` to identify the faulty instruction.
+
+If the value of `%rip` is located under `0x200000`, you need to disassemble the kernel,
+otherwise disassemble the application.
+
+# GDB Debugging
+
 ## Features
 
 - As they live in the same address space, it is possible to conjointly debug the
