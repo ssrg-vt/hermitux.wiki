@@ -21,4 +21,4 @@ root@6706ce89f48f:~/hermitux/apps/npb/is# ../../../tools/hermitux-profiler-repor
 2% (15) 0x0000000000400672: randlc at /root/hermitux/apps/npb/is/is.c:345
 ```
 
-In theory, this profiler could be extended to unfold the call stack and get the entire context, in a similar fashion as [Uniprof](http://sysml.neclab.eu/projects/uniprof/) so we can produce flame graphs.
+In theory, this profiler could be extended to unfold the call stack and get the entire context, in a similar fashion as [Uniprof](http://sysml.neclab.eu/projects/uniprof/) so we can produce [flame graphs](http://www.brendangregg.com/flamegraphs.html).
