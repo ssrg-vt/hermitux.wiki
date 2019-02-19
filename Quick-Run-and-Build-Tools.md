@@ -20,3 +20,11 @@ Interesting variables you can edit:
 - `DEBUG`: enable the [debugger](https://github.com/ssrg-vt/hermitux/wiki/Debugging)
 - `NETIF`, `IP` and `GATEWAY`: these parameters correspond respectively to the `HERMIT_NETIF`, `HERMIT_IP` and `HERMIT_GATEWAY` environment variables, please see [networking](https://github.com/ssrg-vt/hermitux/wiki/Networking).
 
+Interesting targets:
+- `all`: build the static binary
+- `prog-dyn`: build the dynamically compiled binary
+- `test`: executes the static binary under HermiTux
+- `test-dyn`: executes the dynamically compiled binary under HermiTux
+- `objdump`: disassemble the static binary for debugging
+- `objdump-dyn`: disassemble the dynamically-compiled binary for debugging
+- `objdump-kernel`: disassemble the kernel binary for debugging
