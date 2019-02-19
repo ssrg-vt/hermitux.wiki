@@ -2,7 +2,7 @@ Welcome to the HermiTux wiki!
 
 Here you will find documentation about:
 - The provided template `Makefile` and `hermit-run` script to help develop and run applications in HermiTux
-- Documentation about networking and HermiTux
+- Documentation about [networking](https://github.com/ssrg-vt/hermitux/wiki/Networking) in HermiTux
 - How to debug an application with GDB
 - How to use the profiler
 - How to binary-rewrite system calls to make them faster
