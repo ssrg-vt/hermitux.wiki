@@ -8,7 +8,7 @@ hermitux-run <path/to/your/binary>
 
 ### Template Makefile
 
-This Makefile is used for development and testing of C applications with HermiTux. It is in `tools/Makefile.template`. Edit the first variable of the file to point to HermiTux's base install path then copy or symlink this file as a regular `Makefile`. It should work for most simple C applications.
+This Makefile is used for development and testing of C applications with HermiTux. It is in `tools/Makefile.template` ([link](https://github.com/ssrg-vt/hermitux/blob/master/tools/Makefile.template)). Edit the first variable of the file to point to HermiTux's base install path then copy or symlink this file as a regular `Makefile`. It should work for most simple C applications.
 
 Interesting variables you can edit:
 - `VERBOSE`: enable kernel logging
