@@ -1,6 +1,6 @@
 Welcome to the HermiTux wiki!
 
-For general information about HermiTux's design principles and implementation, please read the paper (link to be provided soon) and [Daniel Chiba's MS thesis](https://github.com/ssrg-vt/hermitux/raw/master/doc/daniel-chiba-ms-thesis.pdf).
+For general information about HermiTux's design principles and implementation, please read the [paper](https://www.ssrg.ece.vt.edu/papers/vee2019.pdf) and [Daniel Chiba's MS thesis](https://github.com/ssrg-vt/hermitux/raw/master/doc/daniel-chiba-ms-thesis.pdf).
 
 Here you will find documentation about:
 - The provided template `Makefile` and `hermit-run` [tools](https://github.com/ssrg-vt/hermitux/wiki/Quick-Run-and-Build-Tools) to help develop and run applications in HermiTux
