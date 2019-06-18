@@ -5,7 +5,7 @@ For general information about HermiTux's design principles and implementation, p
 Here you will find documentation about:
 - The provided template `Makefile` and `hermit-run` [tools](https://github.com/ssrg-vt/hermitux/wiki/Quick-Run-and-Build-Tools) to help develop and run applications in HermiTux
 - Documentation about [networking](https://github.com/ssrg-vt/hermitux/wiki/Networking) in HermiTux
-- How to [debug](https://github.com/ssrg-vt/hermitux/wiki/Debugging) an application with GDB
+- How to [debug](https://github.com/ssrg-vt/hermitux/wiki/Debugging) an application in HermiTux
 - How to use the [profiler](https://github.com/ssrg-vt/hermitux/wiki/Profiling)
 - (TBA) How to [binary-rewrite](https://github.com/ssrg-vt/hermitux/wiki/System-Calls-Binary-Rewriting) system calls to make them faster in static binaries
 - (TBA) How to unikernelize a standard C library (Musl) to accelerate system calls in dynamically-compiled binaries
