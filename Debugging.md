@@ -1,17 +1,28 @@
 # Debugging
 
-First, do not forget to enable the verbose mode by setting the `HERMIT_VERBOSE`
+There can be multiple reasons for an application not to be supported by HermiTux. The first one is: missing syscall implementation. Please see this [issue](https://github.com/ssrg-vt/hermitux/issues/4) on GitHub to understand how to detect such events, and how to implement a new system call in HermiTux.
+
+Another reason is: because we only partially support some system calls (and other things in the ABI such as the ELF auxiliary vector content), this can lead to undefined behavior. It's a little bit more tricky to detect and find the root cause. This generally ends up in memory corruption and leads either to a page fault or a general protection fault. To solve these issue debugging is needed as we need to understand what lead to the fault. A very important thing that helps is to enable the verbose mode, which can give you information about the fault. Here is an example of the log I obtain when I voluntarily generate a page fault using this example [program](https://github.com/ssrg-vt/hermitux/blob/master/apps/test-pagefault/prog.c):
+
+```
+[0.000][0:1][ERROR] Page Fault Exception (14) on core 0 at cs:ip = 0x8:0x400276, fs = 0x6015d8, gs = 0, rflags 0x11246, task = 1, addr = 0, error = 0x2 [ supervisor data write not present ]
+[0.000][0:1][ERROR] rax 0, rbx 0xb5a6b0, rcx 0x400cd3, rdx 0, rbp 0x1, rsp 0xb5a650 rdi 0x4, rsi 0xb5a590, r8 0x601040, r9 0xb5a61f, r10 0x1, r11 0x1202, r12 0xb5a6c0, r13 0x400266, r14 0xb5ab60, r15 0xc0408
+[0.000][0:1][ERROR] Heap 0x606000 - 0x607000
+```
+
+This contains multiple helpful things:
+- the instruction pointer (here `0x400276`), can be used to identify the faulty instruction. It is useful to use `objdump --source` to decompile the program (there is a `make objdump` target for that in the template makefile) and look at the corresponding instruction. For a static binary, one can directly used the instruction pointer's value, but remember that with dynamically compiled programs there is a fixed offset to add to whatever address `objdump` will give you (currently that offset is fixed and is `0x400000`). You can also use addr2line to get the C code line that triggered the fault. If the value of `%rip` is located under `0x200000`, you need to disassemble the kernel,
+otherwise disassemble the application.
+- the register values
+
+Enable the verbose mode by setting the `HERMIT_VERBOSE`
 environment variable to 1 or the `VERBOSE` variable to 1 in the
 [template Makefile](https://github.com/ssrg-vt/hermitux/wiki/Quick-Run-and-Build-Tools).
 
-In general after a crash you'll see a dump of the registers. You can then disassemble
-the corresponding binary (application or kernel) using `objdump --source` and use
-the value of `%rip` to identify the faulty instruction.
-
-If the value of `%rip` is located under `0x200000`, you need to disassemble the kernel,
-otherwise disassemble the application.
-
 # GDB Debugging
+
+Note that this feature is not super stable and it may be required to fall back on "manual" debugging with
+`objdump` as explained above.
 
 ## Features
 
