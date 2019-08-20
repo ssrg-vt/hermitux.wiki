@@ -42,3 +42,7 @@ cmake -DHERMIT_ARCH=aarch64 \
     -DCMAKE_INSTALL_PREFIX=$PWD/../prefix ..
 make -j`nproc` && make install
 ```
+
+At that point we have both the kernel and hypervisor ready:
+- kernel: `hermitux-kernel/prefix/aarch64-hermit/extra/tests/hermitux`
+- hypervisor: `hermitux-kernel/prefix/bin/proxy`
