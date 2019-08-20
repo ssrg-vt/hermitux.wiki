@@ -17,3 +17,13 @@ git clone https://github.com/ssrg-vt/hermitux-toolchain.git
 cd hermitux-toolchain
 ./toolchain.sh aarch64-hermit $PWD/prefix
 ```
+
+Once the toolchain is built you should have the cross compilation tools ready in `hermitux/hermit-toolchain/prefix/bin`
+
+## Compile the kernel
+
+First, let's remove any existing installation of the x86-64 kernel:
+```
+cd hermitux/hermitux-kernel
+rm -rf build prefix
+```
