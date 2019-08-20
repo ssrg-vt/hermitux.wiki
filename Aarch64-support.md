@@ -3,7 +3,8 @@ We provide basic ARM64 support to run applications as unikernels. We support the
 ## Prerequisites
 In addition to the regular [HermiTux requirements](https://github.com/ssrg-vt/hermitux#prerequisites):
 ```
-sudo apt install build-essential nasm texinfo libmpfr-dev libmpc-dev libgmp-dev flex bison libisl-dev aarch64-linux-gnu-gcc
+sudo apt install build-essential nasm texinfo libmpfr-dev libmpc-dev \
+    libgmp-dev flex bison libisl-dev aarch64-linux-gnu-gcc
 ```
 
 ## Compile the toolchain
