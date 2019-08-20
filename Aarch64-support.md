@@ -9,3 +9,11 @@ sudo apt install build-essential nasm texinfo libmpfr-dev libmpc-dev \
 
 ## Compile the toolchain
 Unlike the x86-64 ISA for which the HermitCore toolchain is available as precompiled binaries, for aarch64 we need to compile that toolchain that will be in turn used to compile the HermiTux kernel.
+
+Clone the toolchain repo and launch the toolchain build process. It can take a bit of time:
+```
+cd hermitux
+git clone https://github.com/ssrg-vt/hermitux-toolchain.git
+cd hermitux-toolchain
+ ./toolchain.sh aarch64-hermit $PWD/prefix
+```
