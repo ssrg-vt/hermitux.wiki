@@ -15,5 +15,5 @@ Clone the toolchain repo and launch the toolchain build process. It can take a b
 cd hermitux
 git clone https://github.com/ssrg-vt/hermitux-toolchain.git
 cd hermitux-toolchain
- ./toolchain.sh aarch64-hermit $PWD/prefix
+./toolchain.sh aarch64-hermit $PWD/prefix
 ```
