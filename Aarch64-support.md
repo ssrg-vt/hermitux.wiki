@@ -1,4 +1,6 @@
-We provide basic ARM64 support to run applications as unikernels. We support the [LibreComputer Potato board](https://libre.computer/products/boards/aml-s905x-cc/). Here are the instructions to build and execute HermiTux for aarch64. This guide targets a Debian 10 distribution.
+We provide basic ARM64 support to run applications as unikernels. We support the [LibreComputer Potato board](https://libre.computer/products/boards/aml-s905x-cc/). The entire build process is done on a regular x86-64 host. The only requirement for the board is that KVM should be enabled in the Linux kernel running on the host, i.e. you should have the vitual file `/dev/kvm`.
+
+Here are the instructions to build and execute HermiTux for aarch64. This guide targets a host with a Debian 10 distribution.
 
 ## Prerequisites
 In addition to the regular [HermiTux requirements](https://github.com/ssrg-vt/hermitux#prerequisites):
@@ -63,4 +65,10 @@ Let us try NPB IS:
 ```
 cd hermitux/apps/npb/is
 ../../../musl/prefix/bin/musl-gcc *.c -o is -static -lm
+```
+
+Next, transfer the following from the host to the host: the application binary we just compiled (`is`), as well as the kernel (`hermitux`) and the hypervisor (`proxy`). On the board, launch the application within HermiTux as follows:
+
+```
+HERMIT_TUX=1 ./proxy htux is
 ```
