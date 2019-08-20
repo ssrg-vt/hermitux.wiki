@@ -46,3 +46,21 @@ make -j`nproc` && make install
 At that point we have both the kernel and hypervisor ready:
 - kernel: `hermitux-kernel/prefix/aarch64-hermit/extra/tests/hermitux`
 - hypervisor: `hermitux-kernel/prefix/bin/proxy`
+
+## Compile the C library
+
+For now the arm64 version of HermiTux is only compatible with Musl. Remove any existing x86-64 install and compile the arm64 version:
+```
+cd hermitux/musl
+rm -rf prefix
+./configure CC=aarch64-linux-gnu-gcc --prefix=$PWD/prefix
+make -j`nproc` && make install
+```
+
+## Compile and launch an application
+Let us try NPB IS:
+
+```
+cd hermitux/apps/npb/is
+../../../musl/prefix/bin/musl-gcc *.c -o is -static -lm
+```
