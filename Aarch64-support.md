@@ -27,3 +27,18 @@ First, let's remove any existing installation of the x86-64 kernel:
 cd hermitux/hermitux-kernel
 rm -rf build prefix
 ```
+
+Then checkout the arm64 branch of the kernel repo:
+```
+git checkout aarch64-devel
+```
+
+Configure and build the kernel:
+```
+mkdir build
+cd build
+cmake -DHERMIT_ARCH=aarch64 \
+    -DTOOLCHAIN_BIN_DIR=$PWD/../../hermitux-toolchain/prefix/bin \
+    -DCMAKE_INSTALL_PREFIX=$PWD/../prefix ..
+make -j`nproc` && make install
+```
