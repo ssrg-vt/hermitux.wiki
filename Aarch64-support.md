@@ -70,5 +70,5 @@ cd hermitux/apps/npb/is
 Next, transfer the following from the host to the host: the application binary we just compiled (`is`), as well as the kernel (`hermitux`) and the hypervisor (`proxy`). On the board, launch the application within HermiTux as follows:
 
 ```
-HERMIT_TUX=1 ./proxy htux is
+HERMIT_TUX=1 ./proxy hermitux is
 ```
