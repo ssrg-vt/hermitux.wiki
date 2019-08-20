@@ -1,7 +1,10 @@
 We provide basic ARM64 support to run applications as unikernels. We support the [LibreComputer Potato board](https://libre.computer/products/boards/aml-s905x-cc/). Here are the instructions to build and execute HermiTux for aarch64. This guide targets a Debian 10 distribution.
 
-## Prerequisite
+## Prerequisites
 In addition to the regular [HermiTux requirements](https://github.com/ssrg-vt/hermitux#prerequisites):
 ```
-sudo apt install aarch64-linux-gnu-gcc
+sudo apt install build-essential nasm texinfo libmpfr-dev libmpc-dev libgmp-dev flex bison libisl-dev aarch64-linux-gnu-gcc
 ```
+
+## Compile the toolchain
+Unlike the x86-64 ISA for which the HermitCore toolchain is available as precompiled binaries, for aarch64 we need to compile that toolchain that will be in turn used to compile the HermiTux kernel.
