@@ -4,7 +4,7 @@ For general information about HermiTux's design principles and implementation, p
 
 Here you will find documentation about:
 
-- The provided template Makefile and hermit-run tools to help develop and run applications in HermiTux
+- The provided [template Makefile](https://github.com/ssrg-vt/hermitux/wiki/Quick-Run-and-Build-Tools) and hermit-run tools to help develop and run applications in HermiTux
 - Documentation about [networking](https://github.com/ssrg-vt/hermitux/wiki/Networking) in HermiTux
 - How to [debug](https://github.com/ssrg-vt/hermitux/wiki/Debugging) an application in HermiTux
 - How to use the [profiler](https://github.com/ssrg-vt/hermitux/wiki/Profiling)
