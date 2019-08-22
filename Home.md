@@ -1,1 +1,15 @@
-Welcome to the hermitux wiki!
+Welcome to the HermiTux wiki!
+
+For general information about HermiTux's design principles and implementation, please read the [paper](https://www.ssrg.ece.vt.edu/papers/vee2019.pdf) and Daniel Chiba's MS [thesis](https://vtechworks.lib.vt.edu/handle/10919/88865).
+
+Here you will find documentation about:
+
+- The provided template Makefile and hermit-run tools to help develop and run applications in HermiTux
+- Documentation about [networking](https://github.com/ssrg-vt/hermitux/wiki/Networking) in HermiTux
+- How to [debug](https://github.com/ssrg-vt/hermitux/wiki/Debugging) an application in HermiTux
+- How to use the [profiler](https://github.com/ssrg-vt/hermitux/wiki/Profiling)
+- How to [unikernelize](https://github.com/ssrg-vt/hermitux/wiki/Fast-system-calls-in-dynamically-linked-programs) a standard C library (Musl) to accelerate system calls in dynamically-compiled binaries
+- Support for the [aarch64](https://github.com/ssrg-vt/hermitux/wiki/Aarch64-support) architecture
+- (TBA) How to [binary-rewrite](https://github.com/ssrg-vt/hermitux/wiki/System-Calls-Binary-Rewriting) system calls to make them faster in static binaries
+- (TBA) How to compile a custom kernel containing only the system calls needed for an application
+- (TBA) How to checkpoint/restart an application
