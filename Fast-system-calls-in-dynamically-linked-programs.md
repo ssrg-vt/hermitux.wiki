@@ -14,9 +14,13 @@ git checkout htux-substitution
 The coccinelle semantic patch describing the code transformation rules to "unikernelize" Musl for HermiTux is in `hermitux/hermituxify.cocci`. We apply it to the Musl code base in order to generate the concrete patch used next to actually apply the transformation:
 ```
 cd musl
-spatch --sp-file hermitux/hermituxify.cocci . > hermitux.patch
+spatch --sp-file hermitux/hermituxify-x86-64.cocci . > hermitux.patch
 patch -p1 < hermitux.patch
 ```
+
+You should use the right semantic patch according to your architecture:
+- `hermitux/hermituxify-x86-64.cocci` for x86-64
+- `hermitux/hermituxify-aarch64.cocci` for aarch64
 
 Once the codebase is patched a last thing our unikernel-aware libc needs is to know the location of each syscall implementation's code in the virtual address space. This generally changes each time we compile a kernel, so there is a script to generate a source file containing that information.
 
@@ -33,8 +37,10 @@ make -C hermitux-kernel/build install -j`nproc`
 Run the script and have its output written into the corresponding source file:
 ```
 cd musl/hermitux
-./htux_syscalls_generate.sh > ../src/misc/htux_syscalls.c.generated
+./htux_syscalls_generate.sh x86-64 > ../src/misc/htux_syscalls.c.generated
 ```
+
+Set the script's parameter according to the target architecture: `x86-64` or `aarch64`.
 
 Finally compile and install musl:
 ```
