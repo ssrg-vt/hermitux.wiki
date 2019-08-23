@@ -39,7 +39,9 @@ cd musl/hermitux
 Finally compile and install musl:
 ```
 cd musl
-make install -j`nproc`
+make install -B -j`nproc`
 ```
+
+Note that is is important to fully recompile Musl (`-B` flag for the `make` command) each time the system call location information is regenerated (which needs to be done each time the kernel is recompiled.
 
 Next one can use the `test-dyn` target of the template Makefile to launch dynamically compiled binaries with our transformed version of Musl. Note that in the current state of things, using that template Makefile to compile static binaries (for example with `make test`) will succeed and create static binaries with that same unikernelized libc: they will have fast syscalls but will not work on Linux.
