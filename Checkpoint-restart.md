@@ -11,7 +11,7 @@ HERMIT_CHECKPOINT=2 HERMIT_TUX=1 HERMIT_ISLE=uhyve \
 Checkpoints will be created in a `checkpoint/` folder in the local directory. To resume to the latest checkpoint, simply run the application normally from that particular folder (`checkpoint/`'s parent) _without_ the environment variable set:
 
 ```
-HERMIT_CHECKPOINT=2 HERMIT_TUX=1 HERMIT_ISLE=uhyve \
+HERMIT_TUX=1 HERMIT_ISLE=uhyve \
 /tmp/hermitux/hermitux-kernel/prefix/bin/proxy \
 /tmp/hermitux/hermitux-kernel/prefix/x86_64-hermit/extra/tests/hermitux program
 ```
