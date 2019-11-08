@@ -33,6 +33,7 @@ rm -rf build prefix
 Then checkout the arm64 branch of the kernel repo:
 ```
 git checkout aarch64-devel
+git submodule init && git submodule update
 ```
 
 Configure and build the kernel:
