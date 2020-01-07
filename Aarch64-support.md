@@ -56,7 +56,7 @@ For now the arm64 version of HermiTux is only compatible with Musl. Remove any e
 ```
 cd hermitux/musl
 rm -rf prefix
-./configure CC=aarch64-linux-gnu-gcc LD=aarch64-linux-gnu-ld --prefix=$PWD/prefix
+./configure CC=aarch64-linux-gnu-gcc LD=aarch64-linux-gnu-ld --prefix=$PWD/prefix --target=aarch64-linux-gnu
 make -j`nproc` && make install
 ```
 
