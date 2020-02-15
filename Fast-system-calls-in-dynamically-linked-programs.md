@@ -5,7 +5,7 @@ First, install coccinelle on your system, for Debian/Ubuntu:
 sudo apt install coccinelle
 ```
 
-In your local installation of HermiTux, checkout the `htux-substitution` branch for the Musl source directory:
+In your local installation of HermiTux, checkout the `htux-substitution` branch for the Musl source directory (if this directory is absent just compile everything once by running `make` in the root folder):
 ```
 cd musl
 git checkout htux-substitution
