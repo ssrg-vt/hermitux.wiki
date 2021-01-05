@@ -1,0 +1,3 @@
+To compile a custom kernel containing only the implementation of a given set of syscalls, see this [file](https://github.com/ssrg-vt/hermitux-kernel/blob/master/include/hermit/syscall-config.h).
+
+Note that to witness a significant reduction in kernel `.text` size, it is advised to disable networking by adding the `-DNO_NET=1` parameter to the kernel `cmake` invocation, and to use the `hermitux-light` kernel: see [here](https://github.com/ssrg-vt/hermitux/tree/master/tools/hermitux-light-kernel).
