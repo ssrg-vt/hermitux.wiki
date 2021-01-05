@@ -11,5 +11,5 @@ Here you will find documentation about:
 - How to [unikernelize](https://github.com/ssrg-vt/hermitux/wiki/Fast-system-calls-in-dynamically-linked-programs) a standard C library (Musl) to accelerate system calls in dynamically-compiled binaries
 - Support for the [aarch64](https://github.com/ssrg-vt/hermitux/wiki/Aarch64-support) architecture
 - How to [checkpoint/restart](https://github.com/ssrg-vt/hermitux/wiki/Checkpoint-restart) an application
+- How to [compile a custom kernel containing only the system calls needed](https://github.com/ssrg-vt/hermitux/wiki/Syscall-based-modularity) for an application
 - (TBA) How to [binary-rewrite](https://github.com/ssrg-vt/hermitux/wiki/System-Calls-Binary-Rewriting) system calls to make them faster in static binaries
-- (TBA) How to compile a custom kernel containing only the system calls needed for an application
