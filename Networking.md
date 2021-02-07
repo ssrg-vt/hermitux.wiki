@@ -16,10 +16,6 @@ sudo dhclient br0
 # Create the tap interface
 sudo ip tuntap add tap100 mode tap
 
-# Set the ip addr for the tap interface on your LAN (it will be the ip address
-# of the unikernel, here I use 192.168.1.4
-sudo ip addr add 192.168.1.4 broadcast 192.168.1.255 dev tap100
-
 # Enable proxy ARP for the tap interface
 sudo bash -c 'echo 1 > /proc/sys/net/ipv4/conf/tap100/proxy_arp'
 
@@ -30,6 +26,7 @@ sudo ip link set dev tap100 up
 sudo ip link set tap100 master br0
 
 # Next you can launch the unikernel, you need to correctly set the
-# network-related environment variables:
+# network-related environment variables for 1) the tap interface you created,
+# 2) an IP for the unikernel (should be valid on your LAN) and the gateway's IP:
 HERMIT_NETIF=tap100 HERMIT_IP=192.168.1.4 HERMIT_GATEWAY=192.168.1.1
 ```
