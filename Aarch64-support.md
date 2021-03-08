@@ -55,7 +55,7 @@ At that point we have both the kernel and hypervisor ready:
 For now the arm64 version of HermiTux is only compatible with Musl. Remove any existing x86-64 install and compile the arm64 version:
 ```
 cd hermitux/musl
-rm -rf prefix
+git clean -xdf
 ./configure CC=aarch64-linux-gnu-gcc LD=aarch64-linux-gnu-ld --prefix=$(pwd)/prefix --target=aarch64-linux-gnu
 make -j`nproc` && make install
 ```
