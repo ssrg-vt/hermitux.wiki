@@ -17,7 +17,7 @@ Clone the toolchain repo and launch the toolchain build process. It can take a b
 cd hermitux
 git clone https://github.com/ssrg-vt/hermitux-toolchain.git
 cd hermitux-toolchain
-./toolchain.sh aarch64-hermit $PWD/prefix
+./toolchain.sh aarch64-hermit $(pwd)/prefix
 ```
 
 Once the toolchain is built you should have the cross compilation tools ready in `hermitux/hermit-toolchain/prefix/bin`
@@ -41,8 +41,8 @@ Configure and build the kernel:
 mkdir build
 cd build
 cmake -DHERMIT_ARCH=aarch64 \
-    -DTOOLCHAIN_BIN_DIR=$PWD/../../hermitux-toolchain/prefix/bin \
-    -DCMAKE_INSTALL_PREFIX=$PWD/../prefix ..
+    -DTOOLCHAIN_BIN_DIR=$(pwd)/../../hermitux-toolchain/prefix/bin \
+    -DCMAKE_INSTALL_PREFIX=$(pwd)/../prefix ..
 make -j`nproc` && make install
 ```
 
@@ -56,7 +56,7 @@ For now the arm64 version of HermiTux is only compatible with Musl. Remove any e
 ```
 cd hermitux/musl
 rm -rf prefix
-./configure CC=aarch64-linux-gnu-gcc LD=aarch64-linux-gnu-ld --prefix=$PWD/prefix --target=aarch64-linux-gnu
+./configure CC=aarch64-linux-gnu-gcc LD=aarch64-linux-gnu-ld --prefix=$(pwd)/prefix --target=aarch64-linux-gnu
 make -j`nproc` && make install
 ```
 
