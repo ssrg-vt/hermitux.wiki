@@ -12,4 +12,5 @@ Here you will find documentation about:
 - Support for the [aarch64](https://github.com/ssrg-vt/hermitux/wiki/Aarch64-support) architecture
 - How to [checkpoint/restart](https://github.com/ssrg-vt/hermitux/wiki/Checkpoint-restart) an application
 - How to [compile a custom kernel containing only the system calls needed](https://github.com/ssrg-vt/hermitux/wiki/Syscall-based-modularity) for an application
+- How to [test HermiTux within a Docker container](https://github.com/ssrg-vt/hermitux/wiki/Docker)
 - (TBA) How to [binary-rewrite](https://github.com/ssrg-vt/hermitux/wiki/System-Calls-Binary-Rewriting) system calls to make them faster in static binaries
