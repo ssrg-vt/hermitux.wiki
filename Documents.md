@@ -1,6 +1,7 @@
 Here are a few documents related to HermiTux:
 
 - **A Binary-Compatible Unikernel**, the original [paper](https://www.ssrg.ece.vt.edu/papers/vee2019.pdf) describing HermiTux, published in the proceedings of VEE'19
+- **A Syscall-Level Binary-Compatible Unikernel**, an [extension](https://www.ssrg.ece.vt.edu/papers/tc21.pdf) of the original VEE paper that appeared in IEEE Transaction on Computers
 - **Optimizing Boot Times and Enhancing Binary Compatibility for Unikernels**, Daniel Chiba's MS [thesis](https://vtechworks.lib.vt.edu/handle/10919/88865)
 - **Binary-Compatibility with Linux Application for a Unikernel Written in Rust** project [report](files/christopher-densham-project-report.pdf) by Christopher Densham exploring the port of a unikernel written in Rust, [RustyHermit](https://github.com/hermitcore/rusty-hermit) to be binary-compatible with Linux applications. This report focuses on loading the binary and preparing the stack for the application execution.
 - **Binary-Compatibility with Linux Application for a Unikernel Written in Rust** project [report](files/laurent-pool-project-report.pdf) by Laurent Pool, also regarding the port of RustyHermit, focusing on syscall implementation in Rust.
